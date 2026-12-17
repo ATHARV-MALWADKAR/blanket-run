@@ -1,0 +1,124 @@
+{
+  "collection_points": [
+    {
+      "point_id": "cp_kothrud",
+      "name": "Kothrud Community Depot",
+      "lat": 18.5074,
+      "lng": 73.8077,
+      "blankets_available": 25,
+      "jackets_available": 12,
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "point_id": "cp_shivajinagar",
+      "name": "Shivajinagar Central Hub",
+      "lat": 18.5314,
+      "lng": 73.8446,
+      "blankets_available": 40,
+      "jackets_available": 20,
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "point_id": "cp_deccan",
+      "name": "Deccan Gymkhana Drop-off",
+      "lat": 18.5167,
+      "lng": 73.8415,
+      "blankets_available": 18,
+      "jackets_available": 8,
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "point_id": "cp_kondhwa",
+      "name": "Kondhwa Relief Center",
+      "lat": 18.4695,
+      "lng": 73.889,
+      "blankets_available": 30,
+      "jackets_available": 15,
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    }
+  ],
+  "shelters": [
+    {
+      "shelter_id": "sh_karvenagar",
+      "name": "Karvenagar Night Shelter",
+      "lat": 18.491,
+      "lng": 73.8165,
+      "blankets_needed": 15,
+      "jackets_needed": 6,
+      "urgency": "HIGH",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "shelter_id": "sh_swargate",
+      "name": "Swargate Transit Shelter",
+      "lat": 18.5018,
+      "lng": 73.8636,
+      "blankets_needed": 20,
+      "jackets_needed": 10,
+      "urgency": "HIGH",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "shelter_id": "sh_wakad",
+      "name": "Wakad Roadside Relief Camp",
+      "lat": 18.5913,
+      "lng": 73.7389,
+      "blankets_needed": 10,
+      "jackets_needed": 5,
+      "urgency": "MEDIUM",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "shelter_id": "sh_hadapsar",
+      "name": "Hadapsar Winter Care Home",
+      "lat": 18.5089,
+      "lng": 73.9259,
+      "blankets_needed": 8,
+      "jackets_needed": 4,
+      "urgency": "LOW",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    }
+  ],
+  "deliveries": [
+    {
+      "delivery_id": "del_001",
+      "point_id": "cp_kothrud",
+      "shelter_id": "sh_karvenagar",
+      "volunteer_id": null,
+      "item_type": "blankets",
+      "qty": 10,
+      "status": "OPEN",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "delivery_id": "del_002",
+      "point_id": "cp_shivajinagar",
+      "shelter_id": "sh_swargate",
+      "volunteer_id": null,
+      "item_type": "blankets",
+      "qty": 15,
+      "status": "OPEN",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "delivery_id": "del_003",
+      "point_id": "cp_deccan",
+      "shelter_id": "sh_wakad",
+      "volunteer_id": null,
+      "item_type": "jackets",
+      "qty": 5,
+      "status": "OPEN",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    },
+    {
+      "delivery_id": "del_004",
+      "point_id": "cp_kondhwa",
+      "shelter_id": "sh_hadapsar",
+      "volunteer_id": null,
+      "item_type": "blankets",
+      "qty": 8,
+      "status": "OPEN",
+      "updated_at": "2026-12-17T07:59:46.689303+00:00"
+    }
+  ]
+}
