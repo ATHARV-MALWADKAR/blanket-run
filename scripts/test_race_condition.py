@@ -1,9 +1,12 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
+import os
 import threading
 import urllib.error
 import urllib.request
+
+DEFAULT_API_BASE_URL = os.getenv("API_BASE_URL", "http://127.0.0.1:3000")
 
 
 def claim_bundle(api_url: str, delivery_id: str, volunteer_id: str, barrier: threading.Barrier):
@@ -16,7 +19,6 @@ def claim_bundle(api_url: str, delivery_id: str, volunteer_id: str, barrier: thr
         method="POST",
     )
 
-    # Wait until both threads are ready so they fire simultaneously
     barrier.wait()
 
     try:
@@ -32,6 +34,7 @@ def run_test(api_url: str, delivery_id: str):
     volunteers = ["vol_alpha", "vol_beta"]
     barrier = threading.Barrier(len(volunteers))
 
+    print(f"Target API: {api_url}")
     print(f"Firing {len(volunteers)} simultaneous claims on '{delivery_id}'...\n")
 
     results = []
@@ -55,7 +58,11 @@ def run_test(api_url: str, delivery_id: str):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Test Blanket Run atomic claim race condition")
-    parser.add_argument("--api-url", required=True, help="Base API Gateway or local URL (e.g. https://xxxx.execute-api.ap-south-1.amazonaws.com)")
+    parser.add_argument(
+        "--api-url",
+        default=DEFAULT_API_BASE_URL,
+        help="Base API URL (defaults to API_BASE_URL env var or http://127.0.0.1:3000)",
+    )
     parser.add_argument("--delivery-id", default="del_001", help="Open delivery_id to contest")
     args = parser.parse_args()
 
