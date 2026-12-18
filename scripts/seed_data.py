@@ -3,7 +3,7 @@ import json
 from datetime import datetime, timezone
 
 try:
-    import boto3 # type: ignore
+    import boto3  # type: ignore
     from decimal import Decimal
 except ImportError:
     boto3 = None
@@ -158,9 +158,9 @@ def seed_dynamodb(region: str = "ap-south-1", endpoint_url: str | None = None):
     dynamodb = boto3.resource("dynamodb", region_name=region, endpoint_url=endpoint_url)
 
     tables = {
-        "CollectionPoints": COLLECTION_POINTS,
-        "Shelters": SHELTERS,
-        "Deliveries": DELIVERIES,
+        "blanket-run-backend-CollectionPointsTable-1QH69L3DF01T2": COLLECTION_POINTS,
+        "blanket-run-backend-SheltersTable-1POGUAFEBN7YU": SHELTERS,
+        "blanket-run-backend-DeliveriesTable-1A0J1UQVZG838": DELIVERIES,
     }
 
     for table_name, items in tables.items():
@@ -173,10 +173,20 @@ def seed_dynamodb(region: str = "ap-south-1", endpoint_url: str | None = None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Seed Blanket Run Pune sample data")
-    parser.add_argument("--export-json", action="store_true", help="Write sample_dashboard.json for frontend testing")
-    parser.add_argument("--dynamodb", action="store_true", help="Seed AWS DynamoDB tables")
+    parser.add_argument(
+        "--export-json",
+        action="store_true",
+        help="Write sample_dashboard.json for frontend testing",
+    )
+    parser.add_argument(
+        "--dynamodb", action="store_true", help="Seed AWS DynamoDB tables"
+    )
     parser.add_argument("--region", default="ap-south-1", help="AWS region")
-    parser.add_argument("--endpoint-url", default=None, help="Optional LocalStack/DynamoDB Local endpoint")
+    parser.add_argument(
+        "--endpoint-url",
+        default=None,
+        help="Optional LocalStack/DynamoDB Local endpoint",
+    )
     args = parser.parse_args()
 
     if args.export_json or (not args.export_json and not args.dynamodb):
