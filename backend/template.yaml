@@ -1,0 +1,158 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Blanket Run backend API and DynamoDB tables
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    Environment:
+      Variables:
+        COLLECTION_POINTS_TABLE: !Ref CollectionPointsTable
+        SHELTERS_TABLE: !Ref SheltersTable
+        DELIVERIES_TABLE: !Ref DeliveriesTable
+
+Resources:
+  BlanketRunApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+  CollectionPointsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: point_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: point_id
+          KeyType: HASH
+
+  SheltersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: shelter_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: shelter_id
+          KeyType: HASH
+
+  DeliveriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: delivery_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: delivery_id
+          KeyType: HASH
+
+  GetDashboardFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: get_dashboard.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CollectionPointsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        Dashboard:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /dashboard
+            Method: GET
+
+  CreateDonationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: create_donation.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CollectionPointsTable
+      Events:
+        CreateDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /donations
+            Method: POST
+
+  UpdateNeedFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: update_need.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersTable
+      Events:
+        UpdateNeed:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /shelters/{id}/need
+            Method: POST
+
+  ClaimDeliveryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: claim_delivery.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveriesTable
+      Events:
+        ClaimDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /deliveries/{id}/claim
+            Method: POST
+
+  CompleteDeliveryFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: complete_delivery.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref DeliveriesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SheltersTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:TransactWriteItems
+              Resource:
+                - !GetAtt DeliveriesTable.Arn
+                - !GetAtt SheltersTable.Arn
+      Events:
+        CompleteDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /deliveries/{id}/complete
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: HTTP API endpoint
+    Value: !Sub 'https://${BlanketRunApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
